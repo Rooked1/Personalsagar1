@@ -1,6 +1,7 @@
 # Personalsagar1
 
-"My home": a phone app with a home page, a calendar of events, and goals broken into steps.
+"My home": a phone app with a home page, a calendar of events, a to-do list, goals broken into steps,
+and a Someday list for ideas such as restaurants to try and books to read.
 Plain HTML, CSS and JavaScript, with no build step. Works offline once opened.
 
 ## Put it on a phone
@@ -11,9 +12,10 @@ Plain HTML, CSS and JavaScript, with no build step. Works offline once opened.
 
 ## Your data
 
-Events and goals are stored only in the app on that device, never in this repository.
+Everything you enter is stored only in the app on that device, never in this repository.
 Use **Home → Back up or restore** to keep a copy or move to another phone.
 
 ## Adding a section
 
 Add a function to `views` in `app.js` and a matching link in the `#tabs` nav in `index.html`.
+Then raise the `?v=` number in `index.html` and `sw.js`, and the cache name in `sw.js`.
