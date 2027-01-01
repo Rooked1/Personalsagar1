@@ -42,6 +42,9 @@ section,.top{max-width:720px;margin:auto;padding:22px 18px 0}
 .step .done{color:var(--dim);text-decoration:line-through}
 .step span{display:block}.step .sub{color:var(--dim);font-size:15px}.step .late{color:var(--hot);font-weight:700}
 .rows{margin:12px 0}.soft[aria-pressed=true]{background:var(--hot);color:var(--onhot)}
+.step .badge,.badge{display:inline-block;width:max-content;max-width:100%;margin-top:3px;padding:1px 9px;border-radius:99px;background:light-dark(#3f6c98,#a9c6e4);color:light-dark(#fff,#14202c);font-size:13px;font-weight:700;text-decoration:none}
+form .share{display:flex;gap:12px;align-items:center;min-height:44px}form .share input{flex:none;width:24px;height:24px;margin:0;accent-color:var(--hot)}.share small{display:block;font-size:13px;font-weight:400;color:var(--dim)}
+.error{color:var(--hot);font-weight:700;font-size:15px}.error:not(:empty){margin-top:12px}
 .add{display:flex;gap:8px;margin-top:8px}.add input{flex:1}
 input:not([type=checkbox]),select,textarea{width:100%;min-height:46px;padding:10px 12px;border:1px solid var(--dim);border-radius:12px;background:var(--bg);font-size:16px}
 .empty{padding:18px;border-radius:16px;background:var(--soft)}.empty p{margin-bottom:12px}

@@ -1,7 +1,7 @@
-// When app.js or style.css changes, raise the version here and in index.html.
+// When a script, config.js or style.css changes, raise ?v= here, in index.html and in app.js (sync.js), and the cache name.
 // Fresh files when online, saved copies when offline.
-const CACHE = 'my-home-v2';
-const FILES = ['./', 'style.css?v=2', 'app.js?v=2', 'manifest.webmanifest', 'icon-180.png', 'icon-192.png', 'icon-512.png'];
+const CACHE = 'my-home-v3';
+const FILES = ['./', 'style.css?v=3', 'config.js?v=3', 'share.js?v=3', 'app.js?v=3', 'sync.js?v=3', 'vendor/firebase-13.5.1.js', 'manifest.webmanifest', 'icon-180.png', 'icon-192.png', 'icon-512.png'];
 self.addEventListener('install', e => { self.skipWaiting(); e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES.map(f => new Request(f, { cache: 'reload' }))))); });
 self.addEventListener('activate', e => e.waitUntil((async () => {
   for (const k of await caches.keys()) if (k.startsWith('my-home-') && k !== CACHE) await caches.delete(k);

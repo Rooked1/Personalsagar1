@@ -12,7 +12,9 @@ Plain HTML, CSS and JavaScript, with no build step. Works offline once opened.
 
 ## Your data
 
-Everything you enter is stored only in the app on that device, never in this repository.
+What you enter is stored in the app on that device, never in this repository.
+If sharing is turned on, items you mark as shared are also kept in your own Firebase project so both phones show them.
+See [SHARING.md](SHARING.md).
 Use **Home → Back up or restore** to keep a copy or move to another phone.
 
 ## Adding a section
