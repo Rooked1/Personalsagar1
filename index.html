@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <title>My home</title>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="description" content="A personal home page with a calendar of events and a list of goals with steps.">
+<meta name="description" content="A personal home page with a calendar, a to-do list, goals with steps, and ideas for someday.">
 <meta name="theme-color" content="#ffb9a3" media="(prefers-color-scheme:light)">
 <meta name="theme-color" content="#4a2c3c" media="(prefers-color-scheme:dark)">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -12,14 +12,16 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-180.png">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=2">
 </head>
 <body>
 <main id="main"></main>
 <nav id="tabs" aria-label="Main">
   <a href="#home"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg>Home</a>
   <a href="#calendar"><svg viewBox="0 0 24 24"><path d="M4 6h16v14H4zM4 10h16M8 3v5M16 3v5"/></svg>Calendar</a>
+  <a href="#todo"><svg viewBox="0 0 24 24"><path d="M4 7l2 2 3-4M4 16l2 2 3-4M13 7h7M13 16h7"/></svg>To-do</a>
   <a href="#goals"><svg viewBox="0 0 24 24"><path d="M6 21V4h12l-3 4 3 4H6"/></svg>Goals</a>
+  <a href="#someday"><svg viewBox="0 0 24 24"><path d="M12 4l2.5 5.2 5.5.8-4 4 1 5.7-5-2.7-5 2.7 1-5.7-4-4 5.5-.8z"/></svg>Someday</a>
 </nav>
 
 <dialog id="event-dlg"><form method="dialog" id="event-form">
@@ -48,8 +50,24 @@
   <div class="row"><button type="button" class="quiet danger" data-act="del-step">Delete</button><span class="gap"></span><button type="button" class="quiet" data-act="close">Cancel</button><button class="main">Save</button></div>
 </form></dialog>
 
+<dialog id="todo-dlg"><form method="dialog" id="todo-form">
+  <h2 id="todo-h">New to-do</h2>
+  <label>What needs doing<input id="td-text" required maxlength="200" autocomplete="off"></label>
+  <label>Due date (optional)<input id="td-due" type="date"></label>
+  <div class="row"><button type="button" class="quiet danger" data-act="del-todo" id="td-del">Delete</button><span class="gap"></span><button type="button" class="quiet" data-act="close">Cancel</button><button class="main">Save</button></div>
+</form></dialog>
+
+<dialog id="idea-dlg"><form method="dialog" id="idea-form">
+  <h2 id="idea-h">New idea</h2>
+  <label>What<input id="id-title" required maxlength="120" autocomplete="off"></label>
+  <label>List<select id="id-cat"></select></label>
+  <label id="id-new-l">New list name<input id="id-new" maxlength="40" autocomplete="off" placeholder="Gifts, recipes, gigs…"></label>
+  <label>Notes (optional)<textarea id="id-notes" rows="2" maxlength="2000" placeholder="Who recommended it, where it is…"></textarea></label>
+  <div class="row"><button type="button" class="quiet danger" data-act="del-idea" id="id-del">Delete</button><span class="gap"></span><button type="button" class="quiet" data-act="close">Cancel</button><button class="main">Save</button></div>
+</form></dialog>
+
 <input type="file" id="restore-file" accept=".json,application/json" hidden>
 <div id="toast" role="status" hidden><span id="toast-t"></span><button data-act="undo" id="toast-u">Undo</button></div>
-<script src="app.js"></script>
+<script src="app.js?v=2"></script>
 </body>
 </html>

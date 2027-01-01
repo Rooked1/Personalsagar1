@@ -40,6 +40,8 @@ section,.top{max-width:720px;margin:auto;padding:22px 18px 0}
 .step input{width:24px;height:24px;accent-color:var(--hot);margin:0}
 .step button,.step p{font-weight:400;text-align:start;padding:8px 0;overflow-wrap:anywhere}
 .step .done{color:var(--dim);text-decoration:line-through}
+.step span{display:block}.step .sub{color:var(--dim);font-size:15px}.step .late{color:var(--hot);font-weight:700}
+.rows{margin:12px 0}.soft[aria-pressed=true]{background:var(--hot);color:var(--onhot)}
 .add{display:flex;gap:8px;margin-top:8px}.add input{flex:1}
 input:not([type=checkbox]),select,textarea{width:100%;min-height:46px;padding:10px 12px;border:1px solid var(--dim);border-radius:12px;background:var(--bg);font-size:16px}
 .empty{padding:18px;border-radius:16px;background:var(--soft)}.empty p{margin-bottom:12px}
