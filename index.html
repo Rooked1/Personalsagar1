@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>My home</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="A personal home page with a calendar of events and a list of goals with steps.">
+<meta name="theme-color" content="#ffb9a3" media="(prefers-color-scheme:light)">
+<meta name="theme-color" content="#4a2c3c" media="(prefers-color-scheme:dark)">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="My home">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="main"></main>
+<nav id="tabs" aria-label="Main">
+  <a href="#home"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg>Home</a>
+  <a href="#calendar"><svg viewBox="0 0 24 24"><path d="M4 6h16v14H4zM4 10h16M8 3v5M16 3v5"/></svg>Calendar</a>
+  <a href="#goals"><svg viewBox="0 0 24 24"><path d="M6 21V4h12l-3 4 3 4H6"/></svg>Goals</a>
+</nav>
+
+<dialog id="event-dlg"><form method="dialog" id="event-form">
+  <h2 id="event-h">New event</h2>
+  <label>What<input id="ev-title" required maxlength="120" autocomplete="off"></label>
+  <div class="two"><label>Date<input id="ev-date" type="date" required></label>
+  <label>Time (optional)<input id="ev-time" type="time"></label></div>
+  <label>Repeats<select id="ev-repeat"><option value="">Never</option><option value="weekly">Every week</option><option value="monthly">Every month</option><option value="yearly">Every year</option></select></label>
+  <label>Notes<textarea id="ev-notes" rows="2" maxlength="2000"></textarea></label>
+  <div class="row"><button type="button" class="quiet danger" data-act="del-event" id="ev-del">Delete</button><span class="gap"></span><button type="button" class="quiet" data-act="close">Cancel</button><button class="main">Save</button></div>
+</form></dialog>
+
+<dialog id="goal-dlg"><form method="dialog" id="goal-form">
+  <h2 id="goal-h">New goal</h2>
+  <label>Goal<input id="go-title" required maxlength="120" autocomplete="off"></label>
+  <label>Why it matters (optional)<input id="go-why" maxlength="300" autocomplete="off"></label>
+  <label>Target date (optional)<input id="go-due" type="date"></label>
+  <label id="go-steps-l">Steps, one per line<textarea id="go-steps" rows="4"></textarea></label>
+  <div class="row"><button type="button" class="quiet danger" data-act="del-goal" id="go-del">Delete</button><span class="gap"></span><button type="button" class="quiet" data-act="close">Cancel</button><button class="main">Save</button></div>
+</form></dialog>
+
+<dialog id="step-dlg"><form method="dialog" id="step-form">
+  <h2>Edit step</h2>
+  <label>Step<input id="st-text" required maxlength="200" autocomplete="off"></label>
+  <div class="two"><button type="button" class="soft" data-act="step-up">Move up</button><button type="button" class="soft" data-act="step-down">Move down</button></div>
+  <div class="row"><button type="button" class="quiet danger" data-act="del-step">Delete</button><span class="gap"></span><button type="button" class="quiet" data-act="close">Cancel</button><button class="main">Save</button></div>
+</form></dialog>
+
+<input type="file" id="restore-file" accept=".json,application/json" hidden>
+<div id="toast" role="status" hidden><span id="toast-t"></span><button data-act="undo" id="toast-u">Undo</button></div>
+<script src="app.js"></script>
+</body>
+</html>
